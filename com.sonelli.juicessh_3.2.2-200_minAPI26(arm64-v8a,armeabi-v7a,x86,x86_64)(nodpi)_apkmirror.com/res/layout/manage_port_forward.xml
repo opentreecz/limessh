@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:padding="@dimen/activity_padding" android:scrollbars="vertical" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TableLayout android:orientation="horizontal" android:id="@id/table" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TableRow android:layout_width="fill_parent">
+                <TextView android:textColor="@color/text_form_heading" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_column="0" android:text="@string/port_forward" android:layout_weight="1.0" style="?android:listSeparatorTextViewStyle" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/name" />
+                <EditText android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:id="@id/name" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:inputType="text" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/connection_colon" />
+                <Spinner android:id="@id/connection_spinner" android:layout_width="0.0dip" android:layout_height="36.0dip" android:layout_weight="1.0" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:layout_gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/mode_colon" />
+                <Spinner android:id="@id/mode_spinner" android:layout_width="0.0dip" android:layout_height="36.0dip" android:layout_weight="1.0" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:id="@id/row_local_port" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/port_from" />
+                <EditText android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:id="@id/local_port" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxEms="5" android:ems="5" android:maxLength="5" android:inputType="number" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:id="@id/row_remote_host" android:visibility="gone" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/destination" />
+                <EditText android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:id="@id/remote_host" android:layout_width="0.0dip" android:layout_height="wrap_content" android:hint="@string/localhost" android:layout_weight="1.0" android:inputType="textVisiblePassword" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:id="@id/row_remote_port" android:visibility="gone" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/port_to" />
+                <EditText android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:id="@id/remote_port" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxEms="5" android:ems="5" android:maxLength="5" android:inputType="number" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:id="@id/row_open_in_browser" android:visibility="gone" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <CheckBox android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:id="@id/open_in_browser" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/open_in_browser" android:layout_weight="1.0" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:id="@id/row_socks_explanation" android:visibility="gone" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:autoLink="web" android:id="@id/socks_explanation" android:paddingTop="8.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/socks_description" android:layout_weight="1.0" />
+            </TableRow>
+            <TableRow android:gravity="center_vertical" android:id="@id/row_use_as_proxy" android:visibility="gone" android:layout_width="fill_parent" android:layout_marginTop="8.0dip">
+                <CheckBox android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:id="@id/use_as_proxy" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/set_as_browser_proxy" android:layout_weight="1.0" />
+            </TableRow>
+        </TableLayout>
+    </ScrollView>
+</RelativeLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="12.0sp" android:ellipsize="end" android:gravity="center_vertical" android:id="@id/theme_name" android:layout_width="0.0dip" android:layout_height="48.0dip" android:lines="1" android:layout_weight="1.0" />
+    <TableLayout android:gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <TableRow android:layout_marginBottom="4.0dip">
+            <FrameLayout android:id="@id/theme_color_0" android:background="#ff000000" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+            <FrameLayout android:id="@id/theme_color_1" android:background="#ff00cc00" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+            <FrameLayout android:id="@id/theme_color_2" android:background="#ff00ccff" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+            <FrameLayout android:id="@id/theme_color_3" android:background="#ffffccff" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+        </TableRow>
+        <TableRow android:layout_marginTop="4.0dip">
+            <FrameLayout android:id="@id/theme_color_4" android:background="#ff0000cc" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+            <FrameLayout android:id="@id/theme_color_5" android:background="#ffeeee00" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+            <FrameLayout android:id="@id/theme_color_6" android:background="#ffffcc00" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+            <FrameLayout android:id="@id/theme_color_7" android:background="#ff0ddffc" android:layout_width="24.0dip" android:layout_height="8.0dip" />
+        </TableRow>
+    </TableLayout>
+</LinearLayout>

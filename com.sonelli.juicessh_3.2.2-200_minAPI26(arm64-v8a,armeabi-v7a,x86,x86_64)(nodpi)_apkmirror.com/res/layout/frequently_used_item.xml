@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@drawable/highlight" android:layout_width="fill_parent" android:layout_height="55.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:icon="@drawable/ic_action_search" android:textSize="32.0dip" android:textColor="@color/card_icon_color" android:id="@id/itemIcon" android:paddingLeft="8.0dip" android:paddingRight="16.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="@string/icon_globe" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" android:contentDescription="@string/icon" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:paddingRight="@dimen/activity_padding" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_toRightOf="@id/itemIcon">
+        <TextView android:textSize="@dimen/text_item_title" android:textColor="@color/text_item_title" android:ellipsize="end" android:id="@id/itemTitle" android:focusable="false" android:focusableInTouchMode="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_item_title" android:singleLine="true" />
+        <TextView android:textSize="@dimen/text_item_subtitle" android:textColor="@color/text_item_subtitle" android:ellipsize="end" android:id="@id/itemSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_item_subtitle" android:lines="1" android:scrollHorizontally="true" android:singleLine="true" />
+    </LinearLayout>
+</RelativeLayout>

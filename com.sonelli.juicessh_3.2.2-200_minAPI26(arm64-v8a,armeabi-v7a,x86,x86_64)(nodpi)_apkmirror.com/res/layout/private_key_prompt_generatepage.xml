@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="8.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/loading_layout" android:padding="16.0dip" android:focusable="false" android:focusableInTouchMode="false" android:visibility="gone" android:clickable="false" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ProgressBar android:layout_width="50.0dip" android:layout_height="50.0dip" />
+        <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:padding="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/generating_key" />
+    </LinearLayout>
+    <TableLayout android:id="@id/form_layout" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TableRow android:gravity="center_vertical">
+            <TextView android:textAppearance="?android:textAppearanceSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/form_key_format" />
+            <Spinner android:id="@id/key_format_spinner" android:layout_width="0.0dip" android:layout_height="36.0dip" android:layout_weight="1.0" />
+        </TableRow>
+        <TableRow android:gravity="center_vertical" android:layout_marginTop="8.0dip">
+            <TextView android:textAppearance="?android:textAppearanceSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/form_key_strength" />
+            <Spinner android:id="@id/key_strength_spinner" android:layout_width="0.0dip" android:layout_height="36.0dip" android:layout_weight="1.0" />
+        </TableRow>
+        <TableRow android:gravity="center_vertical" android:visibility="visible" android:layout_marginTop="8.0dip">
+            <TextView android:textAppearance="?android:textAppearanceSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="5.0dip" android:text="@string/form_passphrase" />
+            <EditText android:textAppearance="?android:textAppearanceSmall" android:textColor="@color/text_form" android:id="@id/key_passphrase" android:layout_width="0.0dip" android:layout_height="wrap_content" android:hint="@string/form_optional" android:layout_weight="1.0" android:inputType="textPassword" />
+        </TableRow>
+        <TableRow android:layout_gravity="center_vertical" android:layout_width="fill_parent" android:layout_marginTop="16.0dip">
+            <TextView android:textAppearance="?android:textAppearanceSmall" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/you_can_export_key" android:layout_weight="1.0" />
+        </TableRow>
+    </TableLayout>
+    <TextView android:textAppearance="?android:textAppearanceSmall" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/juicessh_will_automatically_push_keys" />
+</LinearLayout>

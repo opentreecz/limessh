@@ -1,0 +1,71 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: com.sonelli.juicessh_3.2.2-200_minAPI26(arm64-v8a,armeabi-v7a,x86,x86_64)(nodpi)_apkmirror.com.apk
+compressionType: false
+doNotCompress:
+- resources.arsc
+- png
+isFrameworkApk: false
+packageInfo:
+  forcedPackageId: '127'
+  renameManifestPackage: null
+sdkInfo:
+  minSdkVersion: '26'
+  targetSdkVersion: '29'
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  play-services-base.properties: '8'
+  play-services-measurement-base.properties: '8'
+  firebase-measurement-connector.properties: '8'
+  play-services-auth-api-phone.properties: '8'
+  transport-runtime.properties: '8'
+  play-services-ads-identifier.properties: '8'
+  play-services-tagmanager-v4-impl.properties: '8'
+  firebase-encoders-json.properties: '8'
+  play-services-measurement-sdk-api.properties: '8'
+  play-services-analytics.properties: '8'
+  transport-api.properties: '8'
+  play-services-measurement-sdk.properties: '8'
+  firebase-components.properties: '8'
+  firebase-iid-interop.properties: '8'
+  firebase-analytics.properties: '8'
+  play-services-auth.properties: '8'
+  play-services-auth-base.properties: '8'
+  play-services-analytics-impl.properties: '8'
+  play-services-tasks.properties: '8'
+  firebase-iid.properties: '8'
+  firebase-installations.properties: '8'
+  play-services-measurement-api.properties: '8'
+  play-services-measurement.properties: '8'
+  transport-backend-cct.properties: '8'
+  firebase-common.properties: '8'
+  firebase-installations-interop.properties: '8'
+  play-services-measurement-impl.properties: '8'
+  play-services-basement.properties: '8'
+  play-services-stats.properties: '8'
+  firebase-crashlytics.properties: '8'
+  com/j256/ormlite/core/LICENSE.txt: '8'
+  com/j256/ormlite/core/README.txt: '8'
+  com/j256/ormlite/android/README.txt: '8'
+  com/j256/ormlite/android/LICENSE.txt: '8'
+  com/sun/jna/win32-x86/jnidispatch.dll: '8'
+  com/sun/jna/aix-ppc/libjnidispatch.a: '8'
+  com/sun/jna/darwin/libjnidispatch.jnilib: '8'
+  com/sun/jna/win32-x86-64/jnidispatch.dll: '8'
+  com/sun/jna/aix-ppc64/libjnidispatch.a: '8'
+  com/amazonaws/services/ec2/request.handlers: '8'
+  com/amazonaws/services/ec2/request.handler2s: '8'
+  com/ochafik/lang/jnaerator/runtime/scala/ScalaJNA.scala.part: '8'
+  com/ochafik/lang/jnaerator/runtime/scala/ScalaRococoa.scala.part: '8'
+  org/bouncycastle/x509/CertPathReviewerMessages_de.properties: '8'
+  org/bouncycastle/x509/CertPathReviewerMessages.properties: '8'
+  okhttp3/internal/publicsuffix/publicsuffixes.gz: '8'
+  fabric/com.amazonaws.aws-android-sdk-core.properties: '8'
+usesFramework:
+  ids:
+  - 1
+  tag: null
+version: 2.7.0-dirty
+versionInfo:
+  versionCode: '200'
+  versionName: 3.2.2

@@ -1,0 +1,2 @@
+.class public interface abstract Lorg/bouncycastle/pqc/crypto/xmss/XMSSStoreableObjectInterface;
+.super Ljava/lang/Object;

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-16",
+  "transport": "Obsidian MCP",
+  "readback": "passed",
+  "canonical_hash_checks": "passed",
+  "notes": [
+    {
+      "path": "projects/juicessh/Research/Research programme.md",
+      "canonical_path": "docs/RESEARCH_PLAN.md",
+      "canonical_sha256": "38886d64ccd86566acf79d86914d1025e13936de8a1c86bc1321dc859b5e2c4f"
+    },
+    {
+      "path": "projects/juicessh/Research/Agent workflow.md",
+      "canonical_path": "research_notes/juicessh-parity/AGENT_PROTOCOL.md",
+      "canonical_sha256": "4640c35804a9d8bc41ae081aac43ca7f60c1611203652ff6a4be6b8df9479989"
+    },
+    {
+      "path": "projects/juicessh/Research/REA prompts.md",
+      "canonical_path": "research_notes/juicessh-parity/REA_PROMPTS.md",
+      "canonical_sha256": "cd569eeecd4629501ad1e85863504164713e9ba4702ebfc74f1ab03ec0c30588"
+    },
+    {
+      "path": "projects/juicessh/Research/Findings/REA-2026-11-16.md",
+      "canonical_path": "research_notes/juicessh-parity/coverage/REA-2026-11-16.md",
+      "canonical_sha256": "fe2116f2e9e492d3927c5c684dad022edfe74a57bc1075ea87dc425925d51827"
+    },
+    {
+      "path": "projects/juicessh/Research/Sessions/2026-11-16-REA-01.md",
+      "canonical_path": "research_notes/juicessh-parity/coverage/REA-2026-11-16.md",
+      "canonical_sha256": "fe2116f2e9e492d3927c5c684dad022edfe74a57bc1075ea87dc425925d51827"
+    },
+    {
+      "path": "projects/juicessh/Research/Findings/R-000.md",
+      "canonical_path": "research_notes/juicessh-parity/coverage/BASELINE.md",
+      "canonical_sha256": "377a4b42c799b18caa4785aadcf4b193d14eca1c0d68cceef01849b3648f3085"
+    },
+    {
+      "path": "projects/juicessh/Research/Findings/R-001.md",
+      "canonical_path": "research_notes/juicessh-parity/tasks/R-001.md",
+      "canonical_sha256": "3f43e0053cb01c7526a819146eb43a10829cedd72ece93b3038b1ac355ed3bd1"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+.class public interface abstract Lorg/bouncycastle/asn1/ASN1Encoding;
+.super Ljava/lang/Object;

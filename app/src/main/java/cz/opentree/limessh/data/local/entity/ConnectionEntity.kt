@@ -42,6 +42,7 @@ data class SnippetEntity(
     val content: String = "",
     val runOnConnect: Boolean = false,
     val modifiedAt: Long = System.currentTimeMillis(),
+    @androidx.room.ColumnInfo(defaultValue = "NULL") val connectionId: String? = null,
 )
 
 @Entity(tableName = "port_forwards")

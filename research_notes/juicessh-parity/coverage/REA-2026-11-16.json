@@ -1,0 +1,125 @@
+{
+  "bundle_date": "2026-11-16",
+  "scope": "Saved static evidence and source drift; no fresh DEX semantic or runtime verification",
+  "head": "916d46e431164d4f014f3e14f7daa2e4a64e9800",
+  "inventory_rows": 61540,
+  "duplicate_ids": 0,
+  "orphan_ids": [],
+  "counts_match": true,
+  "row_total_matches": true,
+  "inventory_hash_mismatches": [],
+  "artifacts": {
+    "fix": {
+      "sha256": "5dea4033623bc6562fe388c4f47e9df6cd2643327138b0f10578ef6f171a267d",
+      "matches_baseline": true
+    },
+    "juicessh": {
+      "sha256": "167d3afb1c832698ca512d9bf418c341a6f6e441bc64f57aaa1b264d47a8d64b",
+      "matches_baseline": true
+    }
+  },
+  "rea": {
+    "fix": {
+      "path": ".artifact-analysis/parity/rea/2026-11-16-fix.bundle.json",
+      "sha256": "50e508710bb25677d8209371ae6f72db4098d3b0a84d32cfa38294a5749b7f8b",
+      "inspection_evidence_id": "ev_1c7629bed3a93bc449ce651a67f821bf4da71a6e10d030aa16f00f72487d001a",
+      "inventory_evidence_id": "ev_3e875fd35b3e648781eb609c92f2210d42631d54219827f8913116e965074b99",
+      "provider": {
+        "id": "rea-artifact-graph",
+        "name": "REA safe artifact graph provider",
+        "version": "1"
+      },
+      "root_sha256": "5dea4033623bc6562fe388c4f47e9df6cd2643327138b0f10578ef6f171a267d",
+      "root_matches_baseline": true,
+      "member_count": 6,
+      "duplicate_member_paths": 0,
+      "occurrences_including_root": 7,
+      "coverage": {
+        "scope": "container-entries",
+        "status": "complete"
+      },
+      "member_paths_and_hashes_match": true,
+      "unverified_members": [],
+      "integrity_contradictions": 0,
+      "limitations": [
+        "ZIP inventory lists central-directory entries only. Non-entry bytes, including an APK Signing Block before the central directory or a ZIP comment after it, are not occurrences."
+      ]
+    },
+    "juicessh": {
+      "path": ".artifact-analysis/parity/rea/2026-11-16-main.bundle.json",
+      "sha256": "287f916e6440c98ae5d5da8a06de4dd1bf580d8d2c05e39800fcf3d500c081d0",
+      "inspection_evidence_id": "ev_7302f2c047809182dc2e159aa5cd8a770417d4751df10ec7f7ad437ceb05c12e",
+      "inventory_evidence_id": "ev_e82c905b25ff62c6bdc2db70a9b438a666e3825905dafb50ae16d8c480fdafaa",
+      "provider": {
+        "id": "rea-artifact-graph",
+        "name": "REA safe artifact graph provider",
+        "version": "1"
+      },
+      "root_sha256": "167d3afb1c832698ca512d9bf418c341a6f6e441bc64f57aaa1b264d47a8d64b",
+      "root_matches_baseline": true,
+      "member_count": 1256,
+      "duplicate_member_paths": 0,
+      "occurrences_including_root": 1257,
+      "coverage": {
+        "scope": "container-entries",
+        "status": "complete"
+      },
+      "member_paths_and_hashes_match": true,
+      "unverified_members": [],
+      "integrity_contradictions": 0,
+      "limitations": [
+        "ZIP inventory lists central-directory entries only. Non-entry bytes, including an APK Signing Block before the central directory or a ZIP comment after it, are not occurrences."
+      ]
+    }
+  },
+  "resources": {
+    "fix": {
+      "ids": 13,
+      "cached_public_xml_matches": true
+    },
+    "juicessh": {
+      "ids": 4203,
+      "cached_public_xml_matches": true
+    }
+  },
+  "r001": {
+    "evidence_files": 21,
+    "evidence_hash_mismatches": [],
+    "disposition_rows": 61,
+    "duplicate_dispositions": 0,
+    "missing_ids": [],
+    "extra_ids": []
+  },
+  "source_baseline": {
+    "baseline_id": "523cf8aa35b143e97f969a66f5881b5c384abea532b86a543aa17cae00b24421",
+    "baseline_files": 95,
+    "current_selected_files": 95,
+    "changed": [
+      {
+        "path": "app/src/main/java/cz/opentree/limessh/ssh/SessionManager.kt",
+        "old_sha256": "1a93d581d34fff9d15b4d475ffcda993bf217ae7be8ae9ae91cbd7a742b5b511",
+        "current_sha256": "9d6a6759285cd18e65e6191c30375a2ff02d2a08ea989d7c48142defc9379b92"
+      },
+      {
+        "path": "app/src/main/java/cz/opentree/limessh/ssh/TerminalEmulator.kt",
+        "old_sha256": "b7b7ad90f1eafbfe4098d6ac0927d7316394eba7314658c7912d52111dfa4e22",
+        "current_sha256": "9d63c63dbc252244b4c1157af9ce6a931f721516b2a0aa0ad8af0cceff0615e1"
+      },
+      {
+        "path": "app/src/test/java/cz/opentree/limessh/TerminalEmulatorTest.kt",
+        "old_sha256": "9515b4a11497bb63e761d9af7e4f1e911841d8a81debbc7dab6741e5cb758a92",
+        "current_sha256": "d493e9e2d9a4f5d0f5bcfebf65b93d266b48eb4a1155d73de0becf8de6ee4baa"
+      }
+    ],
+    "added_paths": [],
+    "no_longer_selected": []
+  },
+  "independent_smali": {
+    "path": "/tmp/opencode/revtools/apk_smali/smali",
+    "present": false,
+    "fresh_comparison": "not_run",
+    "note": "Run verify_inventory.py with a complete matching smali directory; original historical validation is not replaced."
+  },
+  "runtime_status": "not_run",
+  "tokens_actual": "unknown"
+}

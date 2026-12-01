@@ -7,6 +7,10 @@ import android.os.Build
 
 class LimeApp : Application() {
 
+    val auditLog by lazy { cz.opentree.limessh.plugin.builtin.AuditLog() }
+    val sessionManager by lazy { cz.opentree.limessh.ssh.SessionManager(this, auditLog) }
+    val settings by lazy { cz.opentree.limessh.data.local.AppSettings(this) }
+
     companion object {
         const val CHANNEL_SESSION = "limessh_session"
     }

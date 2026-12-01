@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources tools:ignore="TypographyDashes" xmlns:tools="https://schemas.android.com/tools">
+    <string name="ga_trackingId">UA-27614108-3</string>
+    <bool name="ga_autoActivityTracking">true</bool>
+    <bool name="ga_reportUncaughtExceptions">false</bool>
+    <screenName name="com.sonelli.juicessh.activities.AddressBookActivity">Address Book</screenName>
+    <screenName name="com.sonelli.juicessh.activities.BookclubActivity">Book Club</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ChangelogActivity">Changelog</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ConfigureWidgetActivity">Configure Widget</screenName>
+    <screenName name="com.sonelli.juicessh.activities.Ec2ProfilesActivity">EC2 Profiles</screenName>
+    <screenName name="com.sonelli.juicessh.activities.LockoutActivity">Session Lockout</screenName>
+    <screenName name="com.sonelli.juicessh.activities.LogViewerActivity">Log Viewer</screenName>
+    <screenName name="com.sonelli.juicessh.activities.MainActivity">Main Menu</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageCloudSyncActivity">Manage CloudSync</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageConnectionActivity">Manage Connection</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageEc2ProfileActivity">Manage EC2 Profile</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageGroupActivity">Manage Group</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageIdentityActivity">Manage Identity</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManagePortForward">Manage Port Forward</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageShareActivity">Manage Share</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageSnippetsActivity">Manage Snippets</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ManageTeamActivity">Manage Team</screenName>
+    <screenName name="com.sonelli.juicessh.activities.PluginsActivity">Plugins</screenName>
+    <screenName name="com.sonelli.juicessh.activities.PurchaseActivity">Purchase</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ReauthenticateActivity">Reauthenticate</screenName>
+    <screenName name="com.sonelli.juicessh.activities.SettingsActivity">Settings</screenName>
+    <screenName name="com.sonelli.juicessh.activities.SetupWizardActivity">Setup Wizard</screenName>
+    <screenName name="com.sonelli.juicessh.activities.SoftwareLicensesActivity">Software Licenses</screenName>
+    <screenName name="com.sonelli.juicessh.activities.TeamShareActivity">TeamShare</screenName>
+    <screenName name="com.sonelli.juicessh.activities.TerminalEmulatorActivity">SSH Session</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ThankYouForPurchasingActivity">Thank You for Purchasing</screenName>
+    <screenName name="com.sonelli.juicessh.activities.ViewLicenseActivity">View Software License</screenName>
+</resources>

@@ -1,0 +1,14 @@
+id,scope,count,owner,status,next_action
+OWN-001,Main classes with unknown ownership,3432,W-23,unreviewed,Classify small method/class clusters; preserve all stable IDs
+OWN-002,Main provisional application/dependency/generated classes,4407,W-22;W-23;W-24,unreviewed,Confirm attribution/routing before disposition; 4407 is main-app classes excluding unknown
+DEC-001,JADX warning/error/placeholder marker lines,1495,W-23,unreconciled,Group markers by method; reconcile against historical diagnostics and targeted bytecode
+DEC-002,DB.c import/merge routine,1,W-13,unresolved,Use exact smali locator and compare CFR control flow; do not assume recovery
+DYN-001,Reflection/library-load call sites,1486,W-23,unresolved,Resolve arguments and affected behaviors in assigned leaves
+JNI-001,Native method declarations,74,W-22,unresolved,Map declarations to JNI implementations and families
+NAT-001,Native files across ABI and auxiliary platforms,43,W-22,inventoried,Review family contracts and ABI differences
+FIX-001,Fix module classes and behavior,10,R-001,reviewed,Module-only no-port disposition; all 61 records in R-001-dispositions.csv; underlying gate callers remain W-23
+TERM-001,Terminal device query contract,1,R-010,reviewed,Implemented in I-R-010; historical JVM pass; runtime not_run
+REA-001,REA Android semantic cross-check,3,R-001-REA,blocked,Supply JADX MCP 0.7.1 JAR; one A/B/C slice per session; existing R-001 review retained
+STATE-001,Unreconciled later vault completion claims,9,R-002,unreconciled,First reconcile R-011/R-012/R-013; separate later groups before feature dispatch
+VERIFY-001,Historical independent smali comparison cache,1,R-000,missing_cache,Restore matching cache in persistent location in a separate recovery task; historical pass retained
+RUN-001,Runtime/device validation,unknown,V-001;V-002,not_run,Use device/emulator and scenario-specific tasks

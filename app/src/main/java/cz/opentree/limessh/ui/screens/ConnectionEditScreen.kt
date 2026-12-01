@@ -15,6 +15,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import cz.opentree.limessh.domain.model.*
 import java.util.UUID
+import androidx.compose.foundation.horizontalScroll
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -22,9 +23,10 @@ fun ConnectionEditScreen(
     connection: Connection? = null,
     identities: List<Identity> = emptyList(),
     groups: List<ConnectionGroup> = emptyList(),
-    onSave: (Connection, String?) -> Unit,
+    onSave: (Connection, String, String?) -> Unit,
     onDelete: ((Connection) -> Unit)? = null,
     onBack: () -> Unit,
+    onEditIdentity: ((String) -> Unit)? = null,
 ) {
     var address by remember { mutableStateOf(connection?.address ?: "") }
     var port by remember { mutableStateOf(connection?.port?.toString() ?: "22") }
@@ -95,7 +97,7 @@ fun ConnectionEditScreen(
             // Connection type selector
             Text("Type", style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ConnectionType.entries.forEach { type ->
+                listOf(ConnectionType.SSH).forEach { type ->
                     FilterChip(
                         selected = selectedType == type,
                         onClick = { selectedType = type },
@@ -107,11 +109,11 @@ fun ConnectionEditScreen(
             // Identity selector
             if (identities.isNotEmpty()) {
                 Text("Identity", style = MaterialTheme.typography.labelLarge)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = selectedIdentityId == null,
                         onClick = { selectedIdentityId = null },
-                        label = { Text("None") },
+                        label = { Text("New password identity") },
                     )
                     identities.forEach { identity ->
                         FilterChip(
@@ -120,6 +122,13 @@ fun ConnectionEditScreen(
                             label = { Text(identity.nickname.ifBlank { identity.username }) },
                         )
                     }
+                }
+            }
+            identities.firstOrNull { it.id == selectedIdentityId }?.let { identity ->
+                Text("SSH username: ${identity.username}")
+                Text("Authentication: ${identity.authMethod.name.lowercase().replace('_', ' ')}")
+                if (onEditIdentity != null) TextButton(onClick = { onEditIdentity(identity.id.toString()) }) {
+                    Text("Edit this identity's login credentials")
                 }
             }
 
@@ -175,10 +184,11 @@ fun ConnectionEditScreen(
                         identityId = selectedIdentityId,
                         groupId = selectedGroupId,
                     )
-                    onSave(conn, password.takeIf { it.isNotBlank() })
+                    onSave(conn, username, password.takeIf { it.isNotBlank() })
                 },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = address.isNotBlank(),
+                enabled = address.isNotBlank() && port.toIntOrNull() in 1..65535 &&
+                    (selectedIdentityId != null || username.isNotBlank()),
             ) {
                 Text(if (isEdit) "Save" else "Create")
             }
