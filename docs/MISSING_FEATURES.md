@@ -23,7 +23,7 @@ Branding: all JuiceSSH names removed from `app/src` (importer renamed `LimesshMe
 | K-02 | PuTTY `.ppk` import (v2/v3, incl. encrypted) | rejected with conversion advice in `KeyImport` | P2 |
 | K-03 | Export public key from a saved identity; export private key (explicit, confirmed) | public key only shown during import check; *legacy* had both | P1 |
 | K-04 | "Install public key" snippet for `authorized_keys` | *legacy* string `pro_users_can_public_key_snippet` | P2 |
-| K-05 | Generate Ed25519/ECDSA keys; choose size | `KeyGeneratorScreen.kt` RSA-3072 only | P1 |
+| K-05 | Generate Ed25519/ECDSA keys; choose size | **Done (needs device test)** — `ssh/KeyGen.kt` + `KeyGeneratorScreen.kt`: RSA 3072/4096, Ed25519, ECDSA P-256/384/521 with a type picker; each round-trips through `KeyImport` (JVM-tested) | P1 |
 | K-06 | Change passphrase, clear key | *legacy* `clear_private_key`, `update_passphrase`; none here | P2 |
 | K-07 | Keys with OpenSSH certificates; FIDO `sk-` keys | not handled | P3 |
 | K-08 | Multiple keys per identity / try-order | one key per identity | P3 |
@@ -57,7 +57,7 @@ Branding: all JuiceSSH names removed from `app/src` (importer renamed `LimesshMe
 
 | ID | Gap | Evidence | Priority |
 |---|---|---|---|
-| C-01 | `ssh://` links and quick connect (`user@host:port`) | manifest declares `ssh` scheme (`AndroidManifest.xml:58`) but `MainActivity.kt:27` handles only `limessh` | P1 |
+| C-01 | `ssh://` links and quick connect (`user@host:port`) | **Done (needs device test)** — `ssh/QuickConnect.kt` parses `ssh://[user@]host[:port]` and bare targets (bracketed IPv6, path/query stripped); `MainActivity` creates and opens the connection (JVM-tested) | P1 |
 | C-02 | Connect-via (jump host / ProxyJump) | *legacy* `form_connect_via`; no model field | P1 |
 | C-03 | SSH agent forwarding | *legacy* `ssh:agent`; absent | P2 |
 | C-04 | Auto-reconnect, keepalive settings, network-change handling | not implemented | P1 |
