@@ -10,14 +10,25 @@ runs:
     - uses: actions/setup-python@v5
       with:
         python-version: '3.12'
-    - uses: android-actions/setup-android@v3
     - uses: gradle/actions/setup-gradle@v4
       with:
         cache-read-only: ${{ github.ref != 'refs/heads/main' }}
     - name: Install SDK packages required by the build helper
       shell: bash
       run: |
+        # Use the SDK preinstalled on the runner image. The android-actions/setup-android
+        # action is avoided because its floating tag regressed on the removed "tools" package.
+        : "${ANDROID_HOME:=$ANDROID_SDK_ROOT}"
+        export ANDROID_HOME ANDROID_SDK_ROOT="$ANDROID_HOME"
+        echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+        echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+        sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        if [ ! -x "$sdkmanager" ]; then
+          sdkmanager="$(command -v sdkmanager)"
+        fi
+        echo "Using sdkmanager: $sdkmanager"
         packages=$(python3 build-local.py --print-sdk-packages)
         mapfile -t required <<< "$packages"
-        sdkmanager --install "${required[@]}"
+        yes | "$sdkmanager" --licenses >/dev/null 2>&1 || true
+        "$sdkmanager" --install "${required[@]}"
         python3 build-local.py --check
