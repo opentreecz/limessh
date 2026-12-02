@@ -25,6 +25,7 @@ object Routes {
     const val KEY_GENERATOR = "keygen"
     const val EXTENSIONS = "extensions?sessionId={sessionId}"
     const val GROUPS = "groups"
+    const val KNOWN_HOSTS = "knownhosts"
 
     fun terminal(connectionId: String) = "terminal/$connectionId"
     fun editConnection(id: String) = "connection/edit?id=$id"
@@ -115,6 +116,7 @@ fun AppNavigation(startConnectionId: String? = null, onConnectionOpened: () -> U
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onBack = { navController.popBackStack() },
+                onOpenKnownHosts = { navController.navigate(Routes.KNOWN_HOSTS) },
             )
         }
 
@@ -175,6 +177,7 @@ fun AppNavigation(startConnectionId: String? = null, onConnectionOpened: () -> U
             )
         }
         composable(Routes.GROUPS) { GroupListScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.KNOWN_HOSTS) { KnownHostsScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.EXTENSIONS, arguments = listOf(navArgument("sessionId") {
             type = NavType.StringType; nullable = true; defaultValue = null
         })) { entry ->

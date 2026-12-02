@@ -32,7 +32,7 @@ Branding: all JuiceSSH names removed from `app/src` (importer renamed `LimesshMe
 
 | ID | Gap | Evidence | Priority |
 |---|---|---|---|
-| S-01 | Known-hosts management UI (view, remove, re-trust) | `observeKnownHosts()` exists; no UI references it; *legacy* `clear_known_hosts` | P1 |
+| S-01 | Known-hosts management UI (view, remove, re-trust) | **Done (needs device test)** — Settings → Manage known hosts: `ui/screens/KnownHostsScreen.kt` lists trusted hosts with recomputed SSH fingerprints (`ssh/KnownHostKeys.kt`, JVM-tested) and a confirmed remove via `ConnectionRepository.forgetKnownHost`; next connect re-prompts | P1 |
 | S-02 | Optional PIN/attempt lockout (legacy model) | system credential only | P3 |
 | S-03 | Lock timing options (on background, on screen off), screenshot blocking (`FLAG_SECURE`) | fixed timeouts only | P2 |
 | S-04 | Credentials in encrypted backup (opt-in) | `BackupManager` refuses credentials | P2 |
