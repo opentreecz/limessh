@@ -200,8 +200,10 @@ fun TerminalScreen(
     LaunchedEffect(termCols, termRows) {
         val em = emulator ?: return@LaunchedEffect
         val s = session ?: return@LaunchedEffect
-        em.resize(termCols, termRows)
-        sessionManager.resizeSession(s.id, termCols, termRows)
+        runCatching {
+            em.resize(termCols, termRows)
+            sessionManager.resizeSession(s.id, termCols, termRows)
+        }.onFailure { if (it is CancellationException) throw it }
     }
     LaunchedEffect(emulator, preferences.scrollback) { emulator?.maxScrollback = preferences.scrollback }
 
@@ -329,11 +331,12 @@ fun TerminalScreen(
                             }
                             .onKeyEvent { event ->
                                 if (event.type == KeyEventType.KeyDown) {
-                                    val bytes = keyEventToBytes(event)
+                                    val bytes = runCatching { keyEventToBytes(event) }.getOrNull()
                                     if (bytes != null) {
                                         session?.let { s ->
                                             coroutineScope.launch(Dispatchers.IO) {
-                                                sessionManager.writeToSession(s.id, bytes)
+                                                runCatching { sessionManager.writeToSession(s.id, bytes) }
+                                                    .onFailure { if (it is CancellationException) throw it else connectionError = it.message }
                                             }
                                         }
                                         true
@@ -341,7 +344,7 @@ fun TerminalScreen(
                                 } else false
                             }
                             .pointerInput(Unit) {
-                                detectTapGestures { focusRequester.requestFocus() }
+                                detectTapGestures { runCatching { focusRequester.requestFocus() } }
                             },
                     ) {
                         val snap = snapshot ?: return@Canvas
@@ -398,10 +401,15 @@ fun TerminalScreen(
                                     }
                                 }
                             }
+                            val y = row * ch
+                            // Skip rows outside the canvas: drawText derives its height
+                            // constraint from size.height - topLeft.y, which must not go
+                            // negative (happens transiently while the IME resizes the canvas).
+                            if (y >= size.height) break
                             drawText(
                                 textMeasurer = textMeasurer,
                                 text = line,
-                                topLeft = Offset(0f, row * ch),
+                                topLeft = Offset(0f, y),
                             )
                         }
                     }
@@ -410,7 +418,7 @@ fun TerminalScreen(
         }
 
         LaunchedEffect(isConnecting, connectionError) {
-            if (!isConnecting && connectionError == null) focusRequester.requestFocus()
+            if (!isConnecting && connectionError == null) runCatching { focusRequester.requestFocus() }
         }
     }
 
