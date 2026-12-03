@@ -105,6 +105,10 @@ dependencies {
 
     // Biometric authentication for inactivity lock
     implementation("androidx.biometric:biometric:1.1.0")
+    // biometric:1.1.0 drags in androidx.fragment 1.2.5, whose legacy FragmentActivity
+    // rejects the large Activity Result request codes that activity-compose 1.9.3
+    // generates ("Can only use lower 16 bits for requestCode"). Force a modern fragment.
+    implementation("androidx.fragment:fragment:1.8.5")
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
