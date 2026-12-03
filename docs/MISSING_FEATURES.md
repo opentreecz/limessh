@@ -21,9 +21,9 @@ Branding: all JuiceSSH names removed from `app/src` (importer renamed `LimesshMe
 | ID | Gap | Evidence | Priority |
 |---|---|---|---|
 | K-02 | PuTTY `.ppk` import (v2/v3, incl. encrypted) | rejected with conversion advice in `KeyImport` | P2 |
-| K-03 | Export public key from a saved identity; export private key (explicit, confirmed) | public key only shown during import check; *legacy* had both | P1 |
+| K-03 | Export public key from a saved identity; export private key (explicit, confirmed) | **Partly done (needs device test)** — opening a saved key identity now auto-derives and shows its public key + fingerprint with a copy button (`IdentityEditViewModel.load`). Explicit private-key export still pending | P1 |
 | K-04 | "Install public key" snippet for `authorized_keys` | *legacy* string `pro_users_can_public_key_snippet` | P2 |
-| K-05 | Generate Ed25519/ECDSA keys; choose size | `KeyGeneratorScreen.kt` RSA-3072 only | P1 |
+| K-05 | Generate Ed25519/ECDSA keys; choose size | **Done (needs device test)** — `ssh/KeyGen.kt` + `KeyGeneratorScreen.kt`: RSA 3072/4096, Ed25519, ECDSA P-256/384/521 with a type picker; each round-trips through `KeyImport` (JVM-tested) | P1 |
 | K-06 | Change passphrase, clear key | *legacy* `clear_private_key`, `update_passphrase`; none here | P2 |
 | K-07 | Keys with OpenSSH certificates; FIDO `sk-` keys | not handled | P3 |
 | K-08 | Multiple keys per identity / try-order | one key per identity | P3 |
@@ -32,7 +32,7 @@ Branding: all JuiceSSH names removed from `app/src` (importer renamed `LimesshMe
 
 | ID | Gap | Evidence | Priority |
 |---|---|---|---|
-| S-01 | Known-hosts management UI (view, remove, re-trust) | `observeKnownHosts()` exists; no UI references it; *legacy* `clear_known_hosts` | P1 |
+| S-01 | Known-hosts management UI (view, remove, re-trust) | **Done (needs device test)** — Settings → Manage known hosts: `ui/screens/KnownHostsScreen.kt` lists trusted hosts with recomputed SSH fingerprints (`ssh/KnownHostKeys.kt`, JVM-tested) and a confirmed remove via `ConnectionRepository.forgetKnownHost`; next connect re-prompts | P1 |
 | S-02 | Optional PIN/attempt lockout (legacy model) | system credential only | P3 |
 | S-03 | Lock timing options (on background, on screen off), screenshot blocking (`FLAG_SECURE`) | fixed timeouts only | P2 |
 | S-04 | Credentials in encrypted backup (opt-in) | `BackupManager` refuses credentials | P2 |
@@ -57,10 +57,10 @@ Branding: all JuiceSSH names removed from `app/src` (importer renamed `LimesshMe
 
 | ID | Gap | Evidence | Priority |
 |---|---|---|---|
-| C-01 | `ssh://` links and quick connect (`user@host:port`) | manifest declares `ssh` scheme (`AndroidManifest.xml:58`) but `MainActivity.kt:27` handles only `limessh` | P1 |
+| C-01 | `ssh://` links and quick connect (`user@host:port`) | **Done (needs device test)** — `ssh/QuickConnect.kt` parses `ssh://[user@]host[:port]` and bare targets (bracketed IPv6, path/query stripped); `MainActivity` creates and opens the connection (JVM-tested) | P1 |
 | C-02 | Connect-via (jump host / ProxyJump) | *legacy* `form_connect_via`; no model field | P1 |
 | C-03 | SSH agent forwarding | *legacy* `ssh:agent`; absent | P2 |
-| C-04 | Auto-reconnect, keepalive settings, network-change handling | not implemented | P1 |
+| C-04 | Auto-reconnect, keepalive settings, network-change handling | **Partly done** — SSH keepalive enabled by default (30s, `SshEngine` uses `KeepAliveProvider.KEEP_ALIVE`) so idle sessions survive NAT/firewall timeouts; verified against the loopback SSH server. Auto-reconnect, a keepalive setting and network-change handling still pending | P1 |
 | C-05 | Compression, ciphers/KEX policy UI | none | P3 |
 | C-06 | Mosh | `SessionManager` rejects non-SSH types | P3 |
 | C-07 | Telnet | rejected; cleartext needs explicit opt-in | P3 |

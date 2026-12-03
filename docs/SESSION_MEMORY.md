@@ -1,6 +1,57 @@
 # Session memory — LimeSSH (formerly JuiceSSH revival feasibility)
 
-Last updated: 2026-11-16 (REA continuation, prompts and evidence/status reconciliation).
+Last updated: 2026-12-03 (native Pro-feature porting + signed release pipeline).
+
+## Native Pro-feature porting + signed releases — 2026-12-03
+
+Direction (user-confirmed): do **not** build/merge/crack or redistribute the
+decompiled proprietary JuiceSSH APK or the OfflineProFix license bypass. Instead
+port JuiceSSH-Pro-parity features into the independent LimeSSH app (`app/`) as
+original, free code. The decompiled APK and the fix module stay research-only.
+
+Build environment (this machine, "north"-like):
+- `export JAVA_HOME=/usr/lib/jvm/temurin-21-jdk-amd64`
+- `export ANDROID_HOME=$HOME/Android/Sdk` (has platform android-35, build-tools 34.0.0)
+- `local.properties` with `sdk.dir=$HOME/Android/Sdk` (git-ignored)
+- Full gate (what CI runs): `bash build.sh --ci --release --no-daemon --max-workers 2`
+- Baseline confirmed: builds debug + R8 release APK from source; all JVM tests pass.
+
+Signed-release pipeline (prepared and proven end-to-end):
+- Publisher keystore: `~/limessh-release.jks` (RSA-4096, **legacy PKCS12** via
+  `keytool -J-Dkeystore.pkcs12.legacy`; the default JDK-21 PBES2 keystore is
+  unreadable by build-tools 34 `apksigner`). Credentials: `~/limessh-release-credentials.env`.
+  ⚠️ Back these up off-machine — losing them blocks in-place updates.
+- Repo secrets set via `gh secret set`: `KEYSTORE_BASE64` (base64 -w0 of the jks),
+  `KEYSTORE_PASSWORD`, `KEY_ALIAS` (`limessh`), `KEY_PASSWORD` (same as store pass).
+- `release.yml` signs automatically on any `v*.*.*` tag; publishes
+  `limessh-<v>-debug.apk`, `limessh-<v>-release-signed.apk`, `SHA256SUMS`.
+
+CI fix: `.github/actions/setup-build/action.yml` no longer uses the regressed
+floating `android-actions/setup-android@v3` (it failed installing the removed
+legacy `tools` package). It now uses the runner's preinstalled SDK via
+`$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager`, accepts licenses, installs
+`python3 build-local.py --print-sdk-packages`, then `--check`.
+
+Features ported this session (all JVM-tested where logic allows; needs device test):
+- C-01 `ssh://` quick-connect — `ssh/QuickConnect.kt` + `MainActivity` (8 tests).
+- K-05 multi-type key generation — `ssh/KeyGen.kt` RSA 3072/4096, Ed25519,
+  ECDSA P-256/384/521; per-type PEM (OpenSSH for Ed25519, SEC1 for EC, PKCS#8
+  for RSA) so `KeyImport` re-reads each; type picker in `KeyGeneratorScreen` (2 tests).
+- S-01 known-hosts management — `ssh/KnownHostKeys.kt` (recompute SSH fingerprint
+  from stored X.509 key, 3 tests) + `KnownHostsScreen` (Settings → Manage known hosts)
+  + `ConnectionRepository.forgetKnownHost`.
+- K-03 (partial) — saved key identity auto-shows public key + fingerprint on load.
+- C-04 (partial) — `SshEngine` enables `KeepAliveProvider.KEEP_ALIVE` at 30s.
+
+JVM test count: 58 → 71, all green. Releases cut: **v1.2.0** (first signed) and
+**v1.3.0**, both green and carrying a publisher-signed APK.
+
+Note: Obsidian MCP tooling was unavailable at session end, so this procedure is
+recorded here instead of an Obsidian note.
+
+Remaining P1 backlog (see MISSING_FEATURES.md): TM-01/02/04 (terminal scrollback,
+copy/paste, extra keys), C-02 (ProxyJump), F-02 (per-session forward status),
+SF-01 (full SFTP ops), plus the rest of K-03/C-04.
 
 ## REA research continuation — 2026-11-16
 

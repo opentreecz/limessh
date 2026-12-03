@@ -33,15 +33,24 @@ import net.schmizz.sshj.userauth.password.Resource
  */
 class SshEngine : Closeable {
 
+    private companion object {
+        const val KEEP_ALIVE_SECONDS = 30
+    }
+
     private val client = run {
         SshCrypto.initialize()
-        SSHClient()
+        val config = net.schmizz.sshj.DefaultConfig()
+        // Default config uses a no-op heartbeat; KEEP_ALIVE actually probes the peer.
+        config.keepAliveProvider = net.schmizz.keepalive.KeepAliveProvider.KEEP_ALIVE
+        SSHClient(config)
     }
     private val forwards = CopyOnWriteArrayList<Closeable>()
 
     init {
         client.connectTimeout = 15_000
         client.timeout = 30_000
+        // Probe the peer periodically so idle sessions survive NAT/firewall timeouts.
+        client.connection.keepAlive.keepAliveInterval = KEEP_ALIVE_SECONDS
     }
 
     fun setHostKeyVerifier(verifier: HostKeyVerifier) {

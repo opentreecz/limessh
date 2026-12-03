@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
+    onOpenKnownHosts: () -> Unit = {},
     viewModel: SettingsViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -172,6 +173,14 @@ fun SettingsScreen(
                     onClick = {
                         statusMessage = if (app.settings.lockNow()) null else "Choose an inactivity lock timeout first."
                     },
+                )
+            }
+            item {
+                SettingsItem(
+                    icon = Icons.Default.VpnKey,
+                    title = "Manage known hosts",
+                    subtitle = "View and remove trusted server host keys",
+                    onClick = onOpenKnownHosts,
                 )
             }
             item { HorizontalDivider() }

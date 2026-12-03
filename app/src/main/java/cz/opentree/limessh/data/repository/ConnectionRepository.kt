@@ -125,6 +125,11 @@ class ConnectionRepository(private val db: AppDatabase) {
         db.knownHostDao().observeAll().map { list ->
             list.map { KnownHost(it.hostname, it.port, it.keyType, it.publicKey) }
         }
+
+    /** Forgets every stored key for a host:port so the next connection re-prompts for trust. */
+    suspend fun forgetKnownHost(hostname: String, port: Int) {
+        db.knownHostDao().deleteByHostAndPort(hostname, port)
+    }
 }
 
 // --- Mappers ---
