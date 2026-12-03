@@ -61,6 +61,8 @@ class IdentityEditViewModel(application: Application) : AndroidViewModel(applica
                 privateKeyPem = privateKey,
                 keyPassphrase = passphrase,
             )
+            // Surface the public key and fingerprint for export without a manual check.
+            if (identity.authMethod == AuthMethod.PUBLIC_KEY && privateKey.isNotBlank()) checkKey()
         }
     }
 
